@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:maplibre/maplibre.dart';
+import 'ride_booking_sheet.dart';
 
 void main() => runApp(const LoofApp());
 
@@ -260,7 +261,24 @@ class _MapHomePageState extends State<MapHomePage> {
     final foreground = Theme.of(context).colorScheme.onSurface;
     return InkWell(
       borderRadius: BorderRadius.circular(14),
-      onTap: () => setState(() => _tab = index),
+      onTap: () {
+        setState(() => _tab = index);
+        if (index == 1) {
+          showModalBottomSheet<void>(
+            context: context,
+            isScrollControlled: true,
+            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+            shape: const RoundedRectangleBorder(
+              borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+            ),
+            builder: (context) => const RideBookingSheet(),
+          );
+        } else if (index == 2) {
+          _notice('ستتوفر قائمة الأماكن المحفوظة بعد تفعيل الحساب والتخزين السحابي.');
+        } else if (index == 3) {
+          _notice('سيتم تفعيل الملف الشخصي وتسجيل الدخول في المرحلة التالية.');
+        }
+      },
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
         child: Column(
