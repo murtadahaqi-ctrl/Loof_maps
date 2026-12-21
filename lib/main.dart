@@ -85,7 +85,7 @@ class _MapHomePageState extends State<MapHomePage> {
           MapLibreMap(
             options: MapOptions(
               style: MapStyle.url('https://demotiles.maplibre.org/style.json'),
-              initCamera: .position(
+              initCamera: CameraUpdate.position(
                 center: Geographic(lon: 44.3661, lat: 33.3152),
                 zoom: 11,
               ),
