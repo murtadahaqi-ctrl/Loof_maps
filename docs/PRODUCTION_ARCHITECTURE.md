@@ -14,6 +14,19 @@ This document records the approved production stack for Loof.
 - A routing/geocoding provider behind a small service abstraction. Evaluate OSRM/Valhalla for routing and Nominatim-compatible geocoding; do not treat public community demo endpoints as guaranteed production infrastructure.
 - Geolocator (or equivalent maintained Flutter location plugin) for foreground location with explicit runtime permission handling.
 
+## Initial launch market: Baghdad, Iraq
+
+Baghdad is the first and only launch city for the initial field pilot. The product should be designed so that additional Iraqi governorates can be enabled later through configuration rather than requiring a separate app.
+
+- Set the initial service-area boundary to the operationally approved Baghdad coverage area. Do not accept ride requests outside that boundary during the pilot.
+- Validate map coverage, address search, pickup pin placement, routing, and estimated travel distances in Baghdad before opening the pilot to riders.
+- Use Iraqi dinars (IQD) for displayed fare estimates and receipts. Fare rules, minimum fares, distance/time rates, and any fees must be configurable server-side and approved by the operator before launch; never invent or hard-code a public fare schedule.
+- Support Iraqi phone numbers and international format handling (including +964) in authentication and account flows.
+- Arabic is the primary launch language; English and Kurdish remain supported application languages. Keep all user-facing strings localized and test right-to-left layouts.
+- Recruit and verify a limited initial driver cohort in Baghdad, then run a closed pilot before public availability. Driver identity, vehicle, documents, and approval workflow must be defined by the operator and reviewed for applicable Iraqi requirements.
+- Confirm local operating, transport, consumer-protection, privacy, tax, and payment requirements with qualified Iraqi advisers before accepting paid public rides. Do not assume that a working app alone authorizes a transport service.
+- Choose map tiles, routing, geocoding, phone-authentication, and notification providers based on reliable service in Iraq, documented pricing, data handling, and production support.
+
 ## Required Firebase setup
 
 Create a Firebase project owned by the Loof operator, register the Android application using the final application ID, and enable:
@@ -37,10 +50,11 @@ Never expose a driver's precise live location to unrelated users. Share it only 
 ## Delivery phases
 
 1. Foundation: Firebase project, FlutterFire configuration, localization (Arabic/English/Kurdish), permissions, and environment separation.
-2. Maps: real device location, place search/geocoding, route preview, navigation state, attribution, and provider limits.
+2. Baghdad maps: real device location, place search/geocoding, route preview, navigation state, service-area validation, attribution, and provider limits.
 3. Ride lifecycle: rider/driver roles, driver onboarding and approval, ride request, server-side matching, accept/reject, arrival, start, completion, cancellation.
-4. Live operations: FCM notifications, assigned-trip location updates, fare calculation, history, ratings, support, and admin tools.
-5. Release readiness: Firestore rules tests, function tests, Android permission review, privacy policy, crash reporting, signing, and staged field testing.
+4. Baghdad pilot operations: FCM notifications, assigned-trip location updates, IQD fare calculation, history, ratings, support, admin tools, and monitored field testing.
+5. Iraq expansion readiness: validate each new governorate's service area, maps, driver operations, legal requirements, and support capacity before enabling it.
+6. Release readiness: Firestore rules tests, function tests, Android permission review, privacy policy, crash reporting, signing, and staged field testing.
 
 ## Important product status
 
